@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Organiza+ | Organização pessoal</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand"><span class="brand-icon">✓</span><span>Organiza+</span></div>
+    <nav>
+      <button class="nav-link active" data-screen="inicio"><span>⌂</span> Início</button>
+      <button class="nav-link" data-screen="tarefas"><span>☑</span> Tarefas</button>
+      <button class="nav-link" data-screen="agenda"><span>▦</span> Agenda</button>
+    </nav>
+    <div class="sidebar-note">Organize sua rotina<br>de forma simples.</div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar"><span id="page-title">Início</span><span class="today" id="today-label"></span></header>
+
+    <section class="screen active" id="screen-inicio">
+      <div class="welcome">
+        <h1>Olá!</h1>
+        <p>Aqui está um resumo da sua rotina.</p>
+      </div>
+      <div class="summary-grid">
+        <article class="summary-card blue"><div><span class="summary-label">Tarefas pendentes</span><strong id="pending-count">0</strong></div><span class="summary-icon">✓</span></article>
+        <article class="summary-card purple"><div><span class="summary-label">Compromissos futuros</span><strong id="appointments-count">0</strong></div><span class="summary-icon">▦</span></article>
+      </div>
+      <div class="dashboard-grid">
+        <article class="panel">
+          <div class="panel-heading"><span class="heading-icon">☑</span><h2>Próximas tarefas</h2></div>
+          <ul class="preview-list" id="home-tasks"></ul>
+        </article>
+        <article class="panel">
+          <div class="panel-heading"><span class="heading-icon">▦</span><h2>Próximos compromissos</h2></div>
+          <ul class="preview-list" id="home-appointments"></ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="screen" id="screen-tarefas">
+      <div class="section-intro"><h1>Minhas Tarefas</h1><p>Gerencie suas tarefas do dia a dia.</p></div>
+      <form class="panel form-panel" id="task-form">
+        <div class="panel-heading"><span class="heading-icon">＋</span><h2 id="task-form-title">Nova Tarefa</h2></div>
+        <div class="form-row task-form-row">
+          <label class="grow">Tarefa<input id="task-title" type="text" placeholder="Digite a tarefa..." required maxlength="100"></label>
+          <label>Prioridade<select id="task-priority"><option value="Alta">Alta</option><option value="Média" selected>Média</option><option value="Baixa">Baixa</option></select></label>
+          <button class="primary-btn" type="submit" id="task-submit">＋ Adicionar</button>
+          <button class="secondary-btn hidden" type="button" id="task-cancel">Cancelar</button>
+        </div>
+      </form>
+      <article class="panel list-panel">
+        <div class="panel-heading"><span class="heading-icon">☷</span><h2>Lista de Tarefas</h2></div>
+        <div class="table-wrap">
+          <table><thead><tr><th>Tarefa</th><th>Prioridade</th><th>Status</th><th>Ações</th></tr></thead><tbody id="tasks-table"></tbody></table>
+        </div>
+        <p class="empty-state hidden" id="tasks-empty">Nenhuma tarefa cadastrada. Adicione sua primeira tarefa acima.</p>
+      </article>
+    </section>
+
+    <section class="screen" id="screen-agenda">
+      <div class="section-intro"><h1>Minha Agenda</h1><p>Gerencie seus compromissos e eventos.</p></div>
+      <form class="panel form-panel" id="appointment-form">
+        <div class="panel-heading"><span class="heading-icon">＋</span><h2 id="appointment-form-title">Novo Compromisso</h2></div>
+        <div class="form-row appointment-form-row">
+          <label class="grow">Título<input id="appointment-title" type="text" placeholder="Ex.: Consulta, reunião..." required maxlength="100"></label>
+          <label>Data<input id="appointment-date" type="date" required></label>
+          <label>Horário<input id="appointment-time" type="time" required></label>
+          <label class="grow">Descrição<input id="appointment-description" type="text" placeholder="Detalhes do compromisso..."></label>
+          <button class="primary-btn" type="submit" id="appointment-submit">＋ Adicionar</button>
+          <button class="secondary-btn hidden" type="button" id="appointment-cancel">Cancelar</button>
+        </div>
+      </form>
+      <article class="panel list-panel">
+        <div class="panel-heading"><span class="heading-icon">▦</span><h2>Compromissos</h2></div>
+        <div class="table-wrap">
+          <table><thead><tr><th>Título</th><th>Data</th><th>Horário</th><th>Descrição</th><th>Ações</th></tr></thead><tbody id="appointments-table"></tbody></table>
+        </div>
+        <p class="empty-state hidden" id="appointments-empty">Nenhum compromisso cadastrado. Adicione seu primeiro compromisso acima.</p>
+      </article>
+    </section>
+    <footer>Organiza+ · Seus dados ficam salvos neste navegador.</footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>

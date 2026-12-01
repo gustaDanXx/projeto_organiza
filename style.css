@@ -1,0 +1,46 @@
+*{box-sizing:border-box}
+:root{--navy:#10243b;--blue:#0875d1;--blue-dark:#0759b5;--text:#142238;--muted:#687589;--line:#dce4ee;--bg:#f6f8fb}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif;display:flex;min-height:100vh}
+.sidebar{width:260px;background:linear-gradient(180deg,#10243b,#0b1d32);color:#fff;padding:30px 18px;display:flex;flex-direction:column;flex-shrink:0;min-height:100vh}
+.brand{display:flex;align-items:center;gap:12px;font-size:27px;font-weight:700;margin:4px 12px 68px}
+.brand-icon{width:42px;height:42px;border:3px solid #eaf4ff;border-radius:10px;display:grid;place-items:center;font-size:28px}
+nav{display:grid;gap:12px}
+.nav-link{border:0;background:transparent;color:#e8eef7;text-align:left;padding:17px 18px;border-radius:10px;font-size:18px;cursor:pointer;display:flex;align-items:center;gap:16px}
+.nav-link span{font-size:25px;width:25px;text-align:center}
+.nav-link:hover{background:#1b3858}.nav-link.active{background:#0875d1;color:#fff;font-weight:700}
+.sidebar-note{margin:auto 12px 10px;color:#aebed0;line-height:1.6;font-size:14px;border-top:1px solid #496078;padding-top:22px}
+.main{min-width:0;flex:1;padding:0 34px 24px}
+.topbar{height:76px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;font-size:22px;font-weight:700;margin:0 -34px;padding:0 34px;background:#fff}
+.today{font-size:13px;color:var(--muted);font-weight:400}
+.screen{display:none;padding-top:34px}.screen.active{display:block}
+.welcome{margin:12px 0 36px}.welcome h1,.section-intro h1{font-size:36px;margin:0 0 8px}.welcome p,.section-intro p{font-size:18px;color:var(--muted);margin:0}
+.summary-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:28px}
+.summary-card{min-height:145px;border-radius:14px;padding:26px 32px;display:flex;align-items:center;justify-content:space-between}
+.summary-card.blue{background:#dcecff}.summary-card.purple{background:#eee5ff}
+.summary-label{display:block;font-size:19px;font-weight:700;margin-bottom:12px}.summary-card strong{font-size:42px}
+.summary-icon{font-size:38px;color:#0875d1;background:#fff9;border-radius:50%;width:62px;height:62px;display:grid;place-items:center}
+.purple .summary-icon{color:#7650c9}
+.dashboard-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:13px;padding:24px;box-shadow:0 3px 10px #1422380a}
+.panel-heading{display:flex;align-items:center;gap:13px;margin-bottom:22px}
+.panel-heading h2{font-size:21px;margin:0}.heading-icon{font-size:27px;color:var(--blue);font-weight:700}
+.preview-list{list-style:none;margin:0;padding:0}.preview-list li{padding:14px 8px;border-top:1px solid #e7edf4;display:flex;align-items:center;gap:12px;font-size:16px}.preview-list li:first-child{border-top:0}
+.preview-time{background:#e1efff;color:#12365c;font-weight:700;border-radius:7px;padding:8px 12px;min-width:75px;text-align:center}
+.section-intro{margin:8px 0 28px}.section-intro h1{font-size:34px}
+.form-panel{margin-bottom:28px}.form-panel .panel-heading{margin-bottom:20px}
+.form-row{display:flex;align-items:end;gap:16px}.form-row label{display:flex;flex-direction:column;gap:8px;font-size:14px;font-weight:700;min-width:130px}.form-row .grow{flex:1}
+input,select{width:100%;height:46px;border:1px solid #cbd6e3;border-radius:8px;padding:0 13px;font-size:15px;color:var(--text);background:#fff;outline:none}
+input:focus,select:focus{border-color:var(--blue);box-shadow:0 0 0 3px #0875d11c}
+.primary-btn,.secondary-btn{height:46px;border:0;border-radius:8px;padding:0 19px;font-size:15px;font-weight:700;cursor:pointer;white-space:nowrap}
+.primary-btn{background:var(--blue-dark);color:#fff}.primary-btn:hover{background:#064b99}
+.secondary-btn{background:#e9eef5;color:#33445a}.hidden{display:none!important}
+.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:650px}th{text-align:left;background:#f0f3f7;color:#26364b;padding:15px 13px;font-size:14px}td{padding:14px 13px;border-bottom:1px solid #e6ebf1;font-size:14px}tr:last-child td{border-bottom:0}
+.status,.priority{display:inline-block;padding:6px 11px;border-radius:20px;font-size:12px;font-weight:700;white-space:nowrap}
+.status.pending{background:#fff0c9;color:#936300}.status.done{background:#d8f4e2;color:#16723a}
+.priority.high{background:#ffe0df;color:#a52c28}.priority.medium{background:#fff0c9;color:#936300}.priority.low{background:#d8f4e2;color:#16723a}
+.actions{display:flex;gap:7px}.icon-btn{border:0;border-radius:6px;padding:8px 10px;color:#fff;cursor:pointer;font-size:13px}.edit-btn{background:#2781dc}.delete-btn{background:#d94343}.check-task{accent-color:#0875d1;width:17px;height:17px;vertical-align:middle;margin-right:8px}
+.completed .task-name{text-decoration:line-through;color:#8b96a5}
+.empty-state{color:var(--muted);text-align:center;padding:18px 8px 4px;font-size:14px}
+footer{text-align:center;color:#8a95a4;font-size:12px;padding:30px 0 0}
+@media(max-width:900px){.sidebar{width:210px}.main{padding:0 22px 22px}.topbar{margin:0 -22px;padding:0 22px}.appointment-form-row{flex-wrap:wrap}.appointment-form-row label{flex:1 1 30%}.dashboard-grid{grid-template-columns:1fr}}
+@media(max-width:650px){body{display:block}.sidebar{width:100%;min-height:auto;padding:14px}.brand{margin:0 8px 14px;font-size:22px}.brand-icon{width:34px;height:34px}nav{display:flex;gap:6px}.nav-link{flex:1;justify-content:center;padding:11px 5px;font-size:14px;gap:6px}.nav-link span{font-size:18px}.sidebar-note{display:none}.main{padding:0 14px 20px}.topbar{height:56px;margin:0 -14px;padding:0 14px;font-size:18px}.screen{padding-top:22px}.welcome h1,.section-intro h1{font-size:29px}.summary-grid{gap:10px}.summary-card{padding:16px;min-height:115px}.summary-label{font-size:14px}.summary-card strong{font-size:32px}.summary-icon{width:44px;height:44px;font-size:27px}.dashboard-grid{gap:14px}.panel{padding:17px}.form-row{flex-wrap:wrap}.form-row label{flex:1 1 100%}.form-row .primary-btn,.form-row .secondary-btn{flex:1}.panel-heading h2{font-size:18px}}
